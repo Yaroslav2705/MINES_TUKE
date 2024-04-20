@@ -5,5 +5,5 @@
 
 void read_player_name(Game *game);
 void play_game(Game *game);
-
+void whole_game();
 #endif //MINES_UI_H

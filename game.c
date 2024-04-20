@@ -78,10 +78,10 @@ void open_tile(Game *game, int input_row, int input_column) {
         }
 
         if (!game->board->tiles[input_row][input_column]->is_mine
-            && game->board->tiles[input_row][input_column]->value == 0) {
+            && game->board->tiles[input_row][input_column]->value == 0){
             open_neighbour_tiles(game, input_row, input_column);
         }
-        if (is_game_solved(game->board)) {
+        if (is_game_solved(game->board)){
             game->game_state = SOLVED;
         }
         update_player_score(game, input_row, input_column);

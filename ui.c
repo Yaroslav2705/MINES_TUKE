@@ -6,6 +6,7 @@
 #include "ui.h"
 #include "view.h"
 #include "str_utils.h"
+#include "game.h"
 
 #define HOF_FILENAME "score.txt"
 
@@ -14,12 +15,12 @@ void game_loop(Game *game);
 void print_play_field(Game *game, int input_row, int input_column);
 void print_score(Player *list_of_players, int number_of_all_players);
 void print_input_rules();
-
+bool play_game_again();
 
 /**
  * Ask a player for his name and store in the game.
  */
-void read_player_name(Game *game) {
+void read_player_name(Game *game){
     assert(game != NULL);
     printf("Zadajte vaše meno prosím: \n");
     char name_of_player[MAX_PLAYER_LENGTH];
@@ -30,9 +31,9 @@ void read_player_name(Game *game) {
 
 
 /**
- * Handle whole process of the Game
+ * Handle whole process of the 1 Game
  */
-void play_game(Game *game) {
+void play_game(Game *game){
     assert(game != NULL);
 
     Player list_of_players[PLAYERS_LIMIT];
@@ -55,7 +56,52 @@ void play_game(Game *game) {
     if (is_player_added_to_list) {
         save_scores(HOF_FILENAME, list_of_players, size_of_list);
     }
+    /*if(play_game_again()){
+	    //create_game_objects(game);
+	    destroy_game(game);
+	    Game *game2 = create_game();
+    	    Board *board2 = create_board(9, 9, 9);
+            game2->board = board2;
+	    read_player_name(game2);
+	    play_game(game2);
+	    //destroy_game(game);
+    }*/
 }
+
+/**
+ * Handle the whole process of game, including play again
+ */
+void whole_game(){
+    do{
+        Game *game = create_game();
+	Board *board = create_board(9, 9, 9);
+	game->board = board;
+	read_player_name(game);
+	play_game(game);
+	destroy_game(game);
+    }while(play_game_again());
+    printf("Dakujem za tvoj zaujem o hre, cau\n");
+}
+
+/*
+ * Comminicate with user about new game or exit
+ */
+bool play_game_again(){
+	//bool play_game_yes_or_no = false;
+	printf("Chcete este raz zahrat v tuto peknu hru?\nAk chcete zahrat, tak napiste yes(/y/ye/yes), ak nie, tak napiste no(n/no): ");
+	char* vstup_od_hraca = calloc(1, sizeof(char) * 10);
+	scanf("%s", vstup_od_hraca);
+	getchar();
+	//printf("%s\n", vstup_od_hraca);
+	if(strcmp(vstup_od_hraca, "n") == 0 || strcmp(vstup_od_hraca, "no") == 0){
+		free(vstup_od_hraca);
+		//printf("%d %d", 65, 80);
+		return false;
+	}
+	free(vstup_od_hraca);
+	return true;
+}
+
 
 
 /**
