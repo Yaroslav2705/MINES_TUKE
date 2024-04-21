@@ -17,7 +17,6 @@ typedef struct {
 
 Game *create_game();
 void open_tile(Game *game, int input_row, int input_column);
-void mark_unmark_mine( Game *game, int input_row, int input_column);
 void destroy_game(Game *game);
 
 #endif //MINES_GAME_H

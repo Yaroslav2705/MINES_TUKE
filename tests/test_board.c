@@ -72,40 +72,6 @@ TEST open_mines_after_win() {
     PASS();
 }
 
-TEST count_marked_mine(){
-    Game *game = create_game();
-    Board *board = create_board(10, 10, 10);
-    game->board = board;
-	int tmp = 0;
-	for (int i = 0; i < 10; i++) {
-	    for (int j = 0; j < 10; j++) {
-             if (i % 2 == 0 && j % 2 == 0 && tmp < 10) { 
-                 board->tiles[i][j]->tile_state = MARKED; 
-				 tmp++;
-			 }
-		}
-	}
-
-	int count = count_marked_mines(game->board);
-	ASSERT_EQ(10, count);
-
-	destroy_game(game);
-	PASS();
-
-}
-
-TEST count_marked_mine_with_am_empty_field(){
-    Game *game = create_game();
-    Board *board = create_board(0, 0, 0);
-    game->board = board;
-        
-		int count = count_marked_mines(game->board);
-        ASSERT_EQ(0, count);
-
-        destroy_game(game);
-        PASS();
-}
-
 SUITE (test_board) {
     RUN_TEST(verify_with_high_coordinates);
     RUN_TEST(verify_with_low_coordinates);
@@ -113,6 +79,4 @@ SUITE (test_board) {
     RUN_TEST(is_game_solved_at_the_start);
     RUN_TEST(is_game_solved_if_solved);
     RUN_TEST(open_mines_after_win);
-	RUN_TEST(count_marked_mine);
-    RUN_TEST(count_marked_mine_with_am_empty_field);
 }
