@@ -75,9 +75,47 @@ TEST count_score_when_game_failed() {
     PASS();
 }
 
+TEST continue_the_game_if_the_answer_is_y_or_ye_or_yes(){
+    char* answer = calloc(1, sizeof(char) * 10);	
+    bool expected = true;
+    sprintf(answer, "%s", "yes");
+
+    ASSERT_EQ(expected, play_game_again(answer));
+
+    sprintf(answer,"%s", "ye");
+
+    ASSERT_EQ(expected, play_game_again(answer));
+
+    sprintf(answer, "%s", "y");
+
+    ASSERT_EQ(expected, play_game_again(answer));
+
+    free(answer);
+    PASS();
+}
+
+TEST stop_the_game_if_the_answer_is_n_or_no(){
+    char* answer = calloc(1, sizeof(char) * 10);
+    bool expected = false;
+    sprintf(answer, "%s", "n");
+
+    ASSERT_EQ(expected, play_game_again(answer));
+
+    sprintf(answer,"%s", "no");
+
+    ASSERT_EQ(expected, play_game_again(answer));
+    
+    free(answer);
+    PASS();
+}
+
+
+
 SUITE (test_game){
     RUN_TEST(open_mine);
     RUN_TEST(open_tile_with_bad_coordinates);
     RUN_TEST(count_score_after_move);
     RUN_TEST(count_score_when_game_failed);
+    RUN_TEST(continue_the_game_if_the_answer_is_y_or_ye_or_yes);
+    RUN_TEST(stop_the_game_if_the_answer_is_n_or_no);
 }
