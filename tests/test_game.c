@@ -75,7 +75,7 @@ TEST count_score_when_game_failed() {
     PASS();
 }
 
-SUITE (test_game) {
+SUITE (test_game){
     RUN_TEST(open_mine);
     RUN_TEST(open_tile_with_bad_coordinates);
     RUN_TEST(count_score_after_move);

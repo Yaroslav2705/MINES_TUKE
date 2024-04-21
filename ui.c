@@ -2,6 +2,7 @@
 #include <string.h>
 #include <assert.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 #include "ui.h"
 #include "view.h"
@@ -15,6 +16,7 @@ void game_loop(Game *game);
 void print_play_field(Game *game, int input_row, int input_column);
 void print_score(Player *list_of_players, int number_of_all_players);
 void print_input_rules();
+char* dialog_with_player_in_the_end();
 bool play_game_again();
 
 /**
@@ -72,6 +74,7 @@ void play_game(Game *game){
  * Handle the whole process of game, including play again
  */
 void whole_game(){
+    char* odpoved;
     do{
         Game *game = create_game();
 	Board *board = create_board(9, 9, 9);
@@ -79,25 +82,53 @@ void whole_game(){
 	read_player_name(game);
 	play_game(game);
 	destroy_game(game);
-    }while(play_game_again());
-    printf("Dakujem za tvoj zaujem o hre, cau\n");
+	odpoved = dialog_with_player_in_the_end();
+    }while(play_game_again(odpoved));
+    printf("Dakujem za tvoj zaujem o hre\n");
 }
 
 /*
  * Comminicate with user about new game or exit
  */
-bool play_game_again(){
-	//bool play_game_yes_or_no = false;
+char* dialog_with_player_in_the_end(){
 	printf("Chcete este raz zahrat v tuto peknu hru?\nAk chcete zahrat, tak napiste yes(/y/ye/yes), ak nie, tak napiste no(n/no): ");
+        char* vstup_od_hraca = calloc(1, sizeof(char) * 10);
+	int iteration_count = 0;
+	do{
+	    if(iteration_count > 0){
+		    printf("Nie vhodny vstup.Ak chcete zahrat, tak napiste yes(/y/ye/yes), ak nie, tak napiste no(n/no): ");
+	    }
+	    scanf("%s", vstup_od_hraca);
+	    for(int i = 0; i < strlen(vstup_od_hraca); i++){
+                if(isupper(vstup_od_hraca[i])){
+                    vstup_od_hraca[i] = tolower(vstup_od_hraca[i]);
+                }
+            } 
+	  iteration_count++;  
+	}while(strcmp(vstup_od_hraca, "n") != 0 && strcmp(vstup_od_hraca, "no") != 0 && strcmp(vstup_od_hraca, "yes") != 0 && strcmp(vstup_od_hraca, "ye") != 0 && strcmp(vstup_od_hraca, "y") != 0);
+        getchar();
+	return vstup_od_hraca;
+}
+
+/*
+ * Check player answer
+ */
+bool play_game_again(char* vstup_od_hraca){
+	//bool play_game_yes_or_no = false;
+	/*printf("Chcete este raz zahrat v tuto peknu hru?\nAk chcete zahrat, tak napiste yes(/y/ye/yes), ak nie, tak napiste no(n/no): ");
 	char* vstup_od_hraca = calloc(1, sizeof(char) * 10);
 	scanf("%s", vstup_od_hraca);
-	getchar();
+	for(int i = 0; i < strlen(vstup_od_hraca); i++){
+		if(isupper(vstup_od_hraca[i])){
+			vstup_od_hraca[i] = tolower(vstup_od_hraca[i]);
+		}
+	}
+	getchar();*/
 	//printf("%s\n", vstup_od_hraca);
 	if(strcmp(vstup_od_hraca, "n") == 0 || strcmp(vstup_od_hraca, "no") == 0){
 		free(vstup_od_hraca);
-		//printf("%d %d", 65, 80);
 		return false;
-	}
+	} 
 	free(vstup_od_hraca);
 	return true;
 }
