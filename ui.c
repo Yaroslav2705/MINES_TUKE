@@ -75,7 +75,11 @@ void play_game(Game *game){
  */
 void whole_game(){
     char* odpoved;
+    int iteration_count = 0;
     do{
+	if(iteration_count > 0){
+		free(odpoved);
+	}
         Game *game = create_game();
 	Board *board = create_board(9, 9, 9);
 	game->board = board;
@@ -83,7 +87,9 @@ void whole_game(){
 	play_game(game);
 	destroy_game(game);
 	odpoved = dialog_with_player_in_the_end();
+        iteration_count++;
     }while(play_game_again(odpoved));
+    free(odpoved);
     printf("Dakujem za tvoj zaujem o hre\n");
 }
 
@@ -113,17 +119,7 @@ char* dialog_with_player_in_the_end(){
 /*
  * Check player answer
  */
-bool play_game_again(char* vstup_od_hraca){
-	//bool play_game_yes_or_no = false;
-	/*printf("Chcete este raz zahrat v tuto peknu hru?\nAk chcete zahrat, tak napiste yes(/y/ye/yes), ak nie, tak napiste no(n/no): ");
-	char* vstup_od_hraca = calloc(1, sizeof(char) * 10);
-	scanf("%s", vstup_od_hraca);
-	for(int i = 0; i < strlen(vstup_od_hraca); i++){
-		if(isupper(vstup_od_hraca[i])){
-			vstup_od_hraca[i] = tolower(vstup_od_hraca[i]);
-		}
-	}
-	getchar();*/
+/*bool play_game_again(char* vstup_od_hraca){
 	//printf("%s\n", vstup_od_hraca);
 	if(strcmp(vstup_od_hraca, "n") == 0 || strcmp(vstup_od_hraca, "no") == 0){
 		free(vstup_od_hraca);
@@ -131,7 +127,7 @@ bool play_game_again(char* vstup_od_hraca){
 	} 
 	free(vstup_od_hraca);
 	return true;
-}
+}*/
 
 
 

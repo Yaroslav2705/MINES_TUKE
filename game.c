@@ -1,5 +1,7 @@
 #include <stdlib.h>
 #include <assert.h>
+#include <string.h>
+
 #include "game.h"
 
 
@@ -54,6 +56,17 @@ Game *create_game() {
     game->player->score = 1;
     game->game_state = PLAYING;
     return game;
+}
+
+/**
+ * Check the player's answer 
+ * Continue or stopped the whole game
+ */
+bool play_game_again(char* vstup_od_hraca){
+        if(strcmp(vstup_od_hraca, "n") == 0 || strcmp(vstup_od_hraca, "no") == 0){
+                return false;
+        }
+        return true;
 }
 
 
