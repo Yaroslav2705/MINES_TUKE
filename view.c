@@ -20,7 +20,7 @@ void view_value(StringBuilder *sb, int value);
 char *view_hof(Player *players, int players_count) {
     assert(players != NULL);
     StringBuilder *sb = sb_create();
-    sb_appendf(sb, "%d players have played this game.\n", players_count);
+    sb_appendf(sb, "%d hráčov, ktorí hrali túto hru.\n", players_count);
     for (int index = 0; index < players_count; index++) {
         sb_appendf(sb, "%s: %d\n", players[index].name, players[index].score);
     }
