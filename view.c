@@ -43,9 +43,15 @@ char *view_play_field(Board *board, int input_row, int input_column) {
         for (int column = 0; column < board->column_count; column++) {
 
             if (row == input_row - 1 && column == input_column - 1) {
-                view_tile(sb, &board->tiles[row][column], true);
+                if (input_row >= 1 && input_row <= board->row_count && 
+                    input_column >= 1 && input_column <= board->column_count) {
+                    view_tile(sb, &board->tiles[row][column], true); // Исправлено на передачу указателя
+                } else {
+                    // Handle invalid input_row and input_column here
+                    sb_append(sb, " ");
+                }
             } else {
-                view_tile(sb, &board->tiles[row][column], false);
+                view_tile(sb, &board->tiles[row][column], false); // Исправлено на передачу указателя
             }
             sb_append(sb, " ");
         }
@@ -54,6 +60,9 @@ char *view_play_field(Board *board, int input_row, int input_column) {
     }
     return sb_concat_free(sb);
 }
+
+
+
 
 
 /**
