@@ -9,27 +9,43 @@ Color value_colors[] = {
         COLOR_MAGENTA, COLOR_BOLD_MAGENTA, COLOR_RED, COLOR_BOLD_RED
 };
 
+/**
+ * View the column coordinates.
+ */
 void view_column_coordinates(StringBuilder *sb, int column_count);
+
+/**
+ * View a single tile.
+ */
 void view_tile(StringBuilder *sb, Tile *tile, bool is_mine_on_selected_tile);
+
+/**
+ * View the value of a tile.
+ */
 void view_value(StringBuilder *sb, int value);
 
-/** Return top score from list of players.
- * @param players array of players and their score
- * @param players_count size of the array
+/** 
+ * Display the hall of fame.
+ * @param players Array of players and their scores.
+ * @param players_count The number of players in the array.
+ * @return A string representation of the hall of fame.
  */
 char *view_hof(Player *players, int players_count) {
     assert(players != NULL);
     StringBuilder *sb = sb_create();
-    sb_appendf(sb, "%d hráčov, ktorí hrali túto hru.\n", players_count);
+    sb_appendf(sb, "%d players who played this game.\n", players_count);
     for (int index = 0; index < players_count; index++) {
         sb_appendf(sb, "%s: %d\n", players[index].name, players[index].score);
     }
     return sb_concat_free(sb);
 }
 
-
 /**
- * Return whole play field
+ * Generate the entire play field.
+ * @param board The game board.
+ * @param input_row The input row.
+ * @param input_column The input column.
+ * @return A string representation of the play field.
  */
 char *view_play_field(Board *board, int input_row, int input_column) {
     assert(board != NULL);
@@ -55,9 +71,8 @@ char *view_play_field(Board *board, int input_row, int input_column) {
     return sb_concat_free(sb);
 }
 
-
 /**
- * Enumerate columns beyond play field
+ * Enumerate columns beyond the play field.
  */
 void view_column_coordinates(StringBuilder *sb, int column_count) {
     sb_append(sb, "   ");
@@ -67,16 +82,15 @@ void view_column_coordinates(StringBuilder *sb, int column_count) {
     sb_append(sb, "\n");
 }
 
-
 /**
- * Generate one single Tile
+ * Generate a single tile.
  */
 void view_tile(StringBuilder *sb, Tile *tile, bool is_mine_on_selected_tile) {
     assert(tile != NULL);
 
     if (tile->tile_state == OPEN && tile->is_mine) {
         if (is_mine_on_selected_tile) {
-            // sets red mine just for mine on the input coordinates
+            // Display a red mine only for the mine on the input coordinates
             sb_append(sb, COLOR_BOLD_RED "X" COLOR_DEFAULT);
         } else {
             sb_append(sb, "X");
@@ -91,10 +105,13 @@ void view_tile(StringBuilder *sb, Tile *tile, bool is_mine_on_selected_tile) {
     }
 }
 
-
+/**
+ * View the value of a tile.
+ */
 void view_value(StringBuilder *sb, int value) {
     if (value != 0)
         sb_appendf(sb, "%s%d%s", value_colors[value], value, COLOR_DEFAULT);
     else
         sb_appendf(sb, "%d", value);
 }
+
