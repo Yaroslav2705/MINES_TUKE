@@ -38,7 +38,7 @@ TEST is_game_solved_if_solved() {
 
     for (int row = 0; row < game->board->row_count; row++) {
         for (int column = 0; column < game->board->column_count; column++) {
-            if (!game->board->tiles[row][column]->is_mine) {
+            if (!game->board->tiles[row][column].is_mine) {
                 open_tile(game, row, column);
             }
         }
@@ -55,7 +55,7 @@ TEST open_mines_after_win() {
 
     for (int row = 0; row < game->board->row_count; row++) {
         for (int column = 0; column < game->board->column_count; column++) {
-            if (!game->board->tiles[row][column]->is_mine) {
+            if (!game->board->tiles[row][column].is_mine) {
                 open_tile(game, row, column);
             }
         }
@@ -63,8 +63,8 @@ TEST open_mines_after_win() {
     open_all_mines(game->board);
     for (int row = 0; row < game->board->row_count; row++) {
         for (int column = 0; column < game->board->column_count; column++) {
-            if (game->board->tiles[row][column]->is_mine) {
-                ASSERT_EQ(MARKED, game->board->tiles[row][column]->tile_state);
+            if (game->board->tiles[row][column].is_mine) {
+                ASSERT_EQ(MARKED, game->board->tiles[row][column].tile_state);
             }
         }
     }
@@ -80,3 +80,4 @@ SUITE (test_board) {
     RUN_TEST(is_game_solved_if_solved);
     RUN_TEST(open_mines_after_win);
 }
+

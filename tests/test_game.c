@@ -8,7 +8,7 @@ TEST open_mine() {
     game->board = board;
     for (int row = 0; row < game->board->row_count; row++) {
         for (int column = 0; column < game->board->column_count; column++) {
-            if(game->board->tiles[row][column]->is_mine){
+            if(game->board->tiles[row][column].is_mine){
                 open_tile(game, row, column);
             }
         }
@@ -27,7 +27,7 @@ TEST open_tile_with_bad_coordinates() {
 
     for (int row = 0; row < game->board->row_count; row++) {
         for (int column = 0; column < game->board->column_count; column++) {
-                    ASSERT_EQ(CLOSED, game->board->tiles[row][column]->tile_state);
+                    ASSERT_EQ(CLOSED, game->board->tiles[row][column].tile_state);
         }
     }
     destroy_game(game);
@@ -43,9 +43,9 @@ TEST count_score_after_move() {
     while (!is_closed_tile_open) {
         int row = rand() % game->board->row_count;
         int column = rand() % game->board->column_count;
-        if (!game->board->tiles[row][column]->is_mine) {
+        if (!game->board->tiles[row][column].is_mine) {
             open_tile(game, row, column);
-            score += game->board->tiles[row][column]->value;
+            score += game->board->tiles[row][column].value;
             ASSERT_EQ(score, game->player->score);
             is_closed_tile_open = true;
         }
@@ -62,7 +62,7 @@ TEST count_score_when_game_failed() {
     game->player->score = 30;
     for (int row = 0; row < game->board->row_count; row++) {
         for (int column = 0; column < game->board->column_count; column++) {
-            if (game->board->tiles[row][column]->is_mine) {
+            if (game->board->tiles[row][column].is_mine) {
                 open_tile(game, row, column);
                 ASSERT_EQ(15, game->player->score);
                 break;
@@ -80,3 +80,4 @@ SUITE (test_game) {
     RUN_TEST(count_score_after_move);
     RUN_TEST(count_score_when_game_failed);
 }
+
