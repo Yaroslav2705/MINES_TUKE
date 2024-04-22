@@ -1,3 +1,4 @@
+board.c 
 #include <assert.h>
 #include <stdlib.h>
 #include <time.h>
@@ -12,7 +13,7 @@ bool is_mine_on(Board *board, int row, int column) {
     assert(board != NULL);
     return row >= 0 && row < board->row_count && column >= 0
            && column < board->column_count
-           && board->tiles[row][column]->is_mine;
+           && board->tiles[row * board->column_count + column]->is_mine; // Changed to one-dimensional array
 }
 
 
@@ -46,10 +47,10 @@ void set_tile_values(Board *board) {
     for (int row = 0; row < board->row_count; row++) {
         for (int column = 0; column < board->column_count; column++) {
 
-            if (board->tiles[row][column]->is_mine) {
-                board->tiles[row][column]->value = -1;
+            if (board->tiles[row * board->column_count + column]->is_mine) { // Changed to one-dimensional array
+                board->tiles[row * board->column_count + column]->value = -1; // Changed to one-dimensional array
             } else {
-                board->tiles[row][column]->value =
+                board->tiles[row * board->column_count + column]->value =
                         count_neighbour_mines(board, row, column);
             }
         }
@@ -64,8 +65,8 @@ void mark_all_mines(Board *board) {
     assert(board != NULL);
     for (int row = 0; row < board->row_count; row++) {
         for (int column = 0; column < board->column_count; column++) {
-            if (board->tiles[row][column]->tile_state == CLOSED) {
-                board->tiles[row][column]->tile_state = MARKED;
+            if (board->tiles[row * board->column_count + column]->tile_state == CLOSED) { // Changed to one-dimensional array
+                board->tiles[row * board->column_count + column]->tile_state = MARKED; // Changed to one-dimensional array
             }
         }
     }
@@ -94,9 +95,9 @@ void set_mines_randomly(Board *board) {
         int random_row = generate_random_coordinates(board->row_count);
         int random_column = generate_random_coordinates(board->column_count);
 
-        if (board->tiles[random_row][random_column]->is_mine == false) {
+        if (!board->tiles[random_row * board->column_count + random_column]->is_mine) { // Changed to one-dimensional array
 
-            board->tiles[random_row][random_column]->is_mine = true;
+            board->tiles[random_row * board->column_count + random_column]->is_mine = true; // Changed to one-dimensional array
             board_mine_count++;
         }
     }
@@ -113,13 +114,14 @@ Board *create_board(int row_count, int column_count, int mine_count) {
     board->column_count = column_count;
     board->mine_count = mine_count;
 
-    for (int row = 0; row < board->row_count; row++) {
-        for (int column = 0; column < board->column_count; column++) {
-            board->tiles[row][column] = (Tile *) calloc(1, sizeof(Tile));
-            board->tiles[row][column]->tile_state = CLOSED;
-            board->tiles[row][column]->is_mine = false;
-        }
+    // Allocate memory for the tiles
+    board->tiles = (Tile **) calloc(row_count * column_count, sizeof(Tile *));
+    for (int i = 0; i < row_count * column_count; ++i) {
+        board->tiles[i] = (Tile *) calloc(1, sizeof(Tile));
+        board->tiles[i]->tile_state = CLOSED;
+        board->tiles[i]->is_mine = false;
     }
+    
     set_mines_randomly(board);
     set_tile_values(board);
     return board;
@@ -132,11 +134,14 @@ Board *create_board(int row_count, int column_count, int mine_count) {
 void destroy_board(Board *board) {
     assert(board != NULL);
 
-    for (int row = 0; row < board->row_count; row++) {
-        for (int column = 0; column < board->row_count; column++) {
-            free(board->tiles[row][column]);
-        }
+    // Free memory for each tile
+    for (int i = 0; i < board->row_count * board->column_count; ++i) {
+        free(board->tiles[i]);
     }
+    
+    // Free memory for the array of pointers
+    free(board->tiles);
+    
     free(board);
 }
 
@@ -149,8 +154,8 @@ bool is_game_solved(Board *board) {
     assert(board != NULL);
     for (int row = 0; row < board->row_count; row++) {
         for (int column = 0; column < board->column_count; column++) {
-            if (board->tiles[row][column]->tile_state == CLOSED
-                && !board->tiles[row][column]->is_mine) {
+            if (board->tiles[row * board->column_count + column]->tile_state == CLOSED
+                && !board->tiles[row * board->column_count + column]->is_mine) { // Changed to one-dimensional array
                 return false;
             }
         }
@@ -178,10 +183,11 @@ void open_all_mines(Board *board) {
     assert(board != NULL);
     for (int row = 0; row < board->row_count; row++) {
         for (int column = 0; column < board->column_count; column++) {
-            if (board->tiles[row][column]->tile_state == CLOSED
-                && board->tiles[row][column]->is_mine) {
-                board->tiles[row][column]->tile_state = OPEN;
+            if (board->tiles[row * board->column_count + column]->tile_state == CLOSED
+                && board->tiles[row * board->column_count + column]->is_mine) { // Changed to one-dimensional array
+                board->tiles[row * board->column_count + column]->tile_state = OPEN; // Changed to one-dimensional array
             }
         }
     }
 }
+
