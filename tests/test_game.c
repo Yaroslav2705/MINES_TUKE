@@ -81,3 +81,4 @@ SUITE (test_game) {
     RUN_TEST(count_score_when_game_failed);
 }
 
+

@@ -2,30 +2,33 @@
 #include <assert.h>
 #include "game.h"
 
+
 /**
- * Change players score.
+ * Change player's score.
  * Adds value of opened tile to the score.
- * If game is solved/failed then multiples/divide the score by 2.
+ * If game is solved/failed then multiplies/divides the score by 2.
  */
 void update_player_score(Game *game, int input_row, int input_column) {
+
     if (game->game_state == FAILED) {
         game->player->score /= 2;
     } else {
-        // Get a pointer to the tile
-        Tile *tile = game->board->tiles[input_row * game->board->column_count + input_column];
-        game->player->score += tile->value;
+        game->player->score +=
+                game->board->tiles[input_row][input_column].value;
     }
     if (game->game_state == SOLVED) {
         game->player->score *= 2;
     }
 }
 
+
 /**
- * Open neighbour Tile if value of the clue is 0.
+ * Open neighbor Tile if value of the clue is 0.
  * Checks main and mixed directions of the opened Tile.
  */
 void open_neighbour_tiles(Game *game, int row, int column) {
     assert(game != NULL);
+    // iterates every possible direction of opened Tile
     for (int d_row = -1; d_row <= 1; d_row++) {
         for (int d_column = -1; d_column <= 1; d_column++) {
             int a_row = row + d_row;
@@ -38,6 +41,7 @@ void open_neighbour_tiles(Game *game, int row, int column) {
     }
 }
 
+
 /**
  * Create and allocate pointers of a Board, Player and Game.
  * Sets Game state to PLAYING.
@@ -49,9 +53,9 @@ Game *create_game() {
     game->player = player;
     game->player->score = 1;
     game->game_state = PLAYING;
-    Game *create_game(int row_count, int column_count, int mine_count); // Initialize the board
     return game;
 }
+
 
 /**
  * Open selected Tile(s) according to input coordinates.
@@ -59,21 +63,22 @@ Game *create_game() {
  * Can change Game state to solved or failed.
  */
 void open_tile(Game *game, int input_row, int input_column) {
+
     if (game->game_state != PLAYING
         || !is_input_data_correct(game->board, input_row, input_column)) {
         return;
     }
 
-    Tile *tile = game->board->tiles[input_row * game->board->column_count + input_column]; // Get a pointer to the tile
-    if (tile->tile_state == CLOSED) {
-        tile->tile_state = OPEN;
+    if (game->board->tiles[input_row][input_column].tile_state == CLOSED) {
+        game->board->tiles[input_row][input_column].tile_state = OPEN;
 
-        if (tile->is_mine) {
+        if (game->board->tiles[input_row][input_column].is_mine) {
             game->game_state = FAILED;
             open_all_mines(game->board);
         }
 
-        if (!tile->is_mine && tile->value == 0) {
+        if (!game->board->tiles[input_row][input_column].is_mine
+            && game->board->tiles[input_row][input_column].value == 0) {
             open_neighbour_tiles(game, input_row, input_column);
         }
         if (is_game_solved(game->board)) {
@@ -82,6 +87,7 @@ void open_tile(Game *game, int input_row, int input_column) {
         update_player_score(game, input_row, input_column);
     }
 }
+
 
 /**
  * Free pointers of the Player and Game.
@@ -92,4 +98,3 @@ void destroy_game(Game *game) {
     free(game->player);
     free(game);
 }
-

@@ -12,7 +12,7 @@ TEST view_nonempty_hof() {
     };
     char *result = view_hof(players, players_count);
     ASSERT_STR_EQ(
-            "3 hráčov, ktorí hrali túto hru.\n"
+            "3 hracov, ktori hrali tuto hru.\n"
             "peter: 99\n"
             "jozo: 55\n"
             "alena: 43\n",
@@ -74,16 +74,17 @@ TEST view_marked_tile() {
     Board *board = create_board(4, 4, 0);
     board->tiles[3][2].tile_state = MARKED;
     char *field = view_play_field(board, 0, 0);
-    ASSERT_STR_EQ("   1 2 3 4 \n"
-                  "1  - - - - \n"
-                  "2  - - - - \n"
-                  "3  - - - - \n"
-                  "4  - - ! - \n",
-                  field);
+            ASSERT_STR_EQ("   1 2 3 4 \n"
+                          "1  - - - - \n"
+                          "2  - - - - \n"
+                          "3  - - - - \n"
+                          "4  - - ! - \n",
+                          field);
     free(board);
     free(field);
-    PASS();
+            PASS();
 }
+
 
 TEST view_just_opened_mine() {
     Board *board = create_board(4, 4, 0);
@@ -118,13 +119,14 @@ TEST view_multiple_opened_tiles() {
             "   1 2 3 4 \n"
             "1  " COLOR_BOLD_RED "X" COLOR_DEFAULT " - - 0 \n"
             "2  - " COLOR_BLUE "1" COLOR_DEFAULT " - - \n"
-            "3  - - " COLOR_GREEN "2" COLOR_DEFAULT " - \n"
+            "3  - - "  COLOR_GREEN "2" COLOR_DEFAULT " - \n"
             "4  - - - " COLOR_YELLOW "3" COLOR_DEFAULT " \n",
             field);
     free(board);
     free(field);
     PASS();
 }
+
 
 SUITE (test_view) {
     RUN_TEST(view_nonempty_hof);
@@ -135,4 +137,3 @@ SUITE (test_view) {
     RUN_TEST(view_just_opened_mine);
     RUN_TEST(view_multiple_opened_tiles);
 }
-
