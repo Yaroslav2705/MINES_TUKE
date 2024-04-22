@@ -65,18 +65,19 @@ Game *create_game() {
 #include <time.h>
 #include <stdio.h>
 void regenerate_without_mine(Game *game,int row,int col){
+   int random_row,random_column;
     srand(time(NULL));
     while (1) {
-        int random_row = rand()%game->board->row_count;
-        int random_column =rand()%game->board->column_count;
+        random_row = rand()%game->board->row_count;
+        random_column =rand()%game->board->column_count;
         if (game->board->tiles[random_row][random_column]->is_mine == false) {
             game->board->tiles[random_row][random_column]->is_mine = true;
             break;
         }
     }
-   game->board->tiles[row][col]->is_mine=false;
-   set_tile_values(game->board);
-   open_tile(game,row,col);
+    game->board->tiles[row][col]->is_mine=false;
+    set_tile_values(game->board);
+    open_tile(game,row,col);
 }
 
 void open_tile(Game *game, int input_row, int input_column) {
@@ -85,7 +86,7 @@ void open_tile(Game *game, int input_row, int input_column) {
         || !is_input_data_correct(game->board, input_row, input_column)) {
         return;
     }
-    if(game->player->score==0 && game->board->tiles[input_row][input_column]->is_mine){
+    if(game->player->score==1 && game->board->tiles[input_row][input_column]->is_mine){
          regenerate_without_mine(game,input_row,input_column);
          return;
     }
