@@ -4,8 +4,8 @@
 #include "board.h"
 
 /**
- * Check if a mine is on the current Tile.
- * @return true if Tile has a mine, false otherwise
+ * Check if mine is on the current Tile.
+ * @return true if Tile has mine on or false otherwise
  */
 bool is_mine_on(Board *board, int row, int column) {
     assert(board != NULL);
@@ -15,8 +15,8 @@ bool is_mine_on(Board *board, int row, int column) {
 }
 
 /**
- * Count the number of mines neighboring a Tile.
- * @return count of neighboring mines
+ * Count number of mines interacted with Tile.
+ * @return count of mines
  */
 int count_neighbour_mines(Board *board, int row, int column) {
     assert(board != NULL);
@@ -32,7 +32,7 @@ int count_neighbour_mines(Board *board, int row, int column) {
 }
 
 /**
- * Set values to tiles according to the number of neighboring mines.
+ * Set values to tiles according to neighbour mines count.
  * If Tile is a mine then value is set to -1.
  */
 void set_tile_values(Board *board) {
@@ -50,7 +50,7 @@ void set_tile_values(Board *board) {
 }
 
 /**
- * When the game is won, mark all mines as flagged.
+ * When Game is won all mines are shown as marked.
  */
 void mark_all_mines(Board *board) {
     assert(board != NULL);
@@ -64,16 +64,16 @@ void mark_all_mines(Board *board) {
 }
 
 /**
- * Generate a random value from 0 to the upper range.
- * @return random number in the range 0 to upper_range
+ * Generate random value from 0 to upper range of the border.
+ * @return random number in range 0 to upper_range param
  */
 int generate_random_coordinates(int upper_range) {
     return rand() % upper_range;
 }
 
 /**
- * Generate random coordinates for rows and columns according to the number of mines.
- * Randomly sets mines on the Board.
+ * Generate random coordinates to row and column according to mine count value.
+ * Randomly sets mines to the Board pointer
  */
 void set_mines_randomly(Board *board) {
     assert(board != NULL);
@@ -90,8 +90,8 @@ void set_mines_randomly(Board *board) {
 }
 
 /**
- * Create and allocate a pointer to the Board.
- * @return pointer to the Board
+ * Create and allocate pointer of the Board.
+ * @return pointer of the Board
  */
 Board *create_board(int row_count, int column_count, int mine_count) {
     Board *board = (Board *) calloc(1, sizeof(Board));
@@ -126,8 +126,8 @@ void destroy_board(Board *board) {
 }
 
 /**
- * Check if the game is solved.
- * @return false if Board consists of any closed Tile with a clue value, else true
+ * Check if Game is solved.
+ * @return false if Board consists of any Tile which is closed and has clue value, else true
  */
 bool is_game_solved(Board *board) {
     assert(board != NULL);
@@ -143,6 +143,7 @@ bool is_game_solved(Board *board) {
     return true;
 }
 
+
 /**
  * Check if input row and column are within correct range.
  * @return true if input coordinates are within the range, false otherwise
@@ -154,7 +155,7 @@ bool is_input_data_correct(Board *board, int input_row, int input_column) {
 }
 
 /**
- * If the game is lost, open all mines.
+ * If Game is lost all mines are shown.
  */
 void open_all_mines(Board *board) {
     assert(board != NULL);
