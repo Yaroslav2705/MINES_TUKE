@@ -210,7 +210,7 @@ TEST add_player_to_last_place(){
 }
 
 TEST add_player_to_empty_list(){
-    Player empty_list_of_players[PLAYERS_LIMIT] = {0};
+    Player empty_list_of_players[PLAYERS_LIMIT];
     int size_of_empty_list = 0;
 
     Player list_of_players[PLAYERS_LIMIT];
