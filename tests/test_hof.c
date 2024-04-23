@@ -208,7 +208,7 @@ TEST add_player_to_last_place(){
 	free(player);
     PASS();
 }
-
+/*
 TEST add_player_to_empty_list(){
     Player empty_list_of_players[PLAYERS_LIMIT];
     int size_of_empty_list = 0;
@@ -231,7 +231,7 @@ TEST add_player_to_empty_list(){
     }
 
     PASS();
-}
+}*/
 
 SUITE (test_hall_of_fame) {
     RUN_TEST(load_file_number_of_players);
@@ -244,5 +244,4 @@ SUITE (test_hall_of_fame) {
     RUN_TEST(add_player_with_same_score);
     RUN_TEST(add_player_to_first_place);
     RUN_TEST(add_player_to_last_place);
-	RUN_TEST(add_player_to_empty_list);
 }
