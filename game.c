@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <assert.h>
 #include "game.h"
+#include "board.h"
 
 
 /**
