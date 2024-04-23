@@ -81,13 +81,12 @@ bool add_player_to_list(Player list_of_players[], int *size_of_list, const Playe
         *size_of_list += 1;
         return true;
     }
-	if(*size_of_list > 0){
-		sort_players(list_of_players, *size_of_list);
-	}
     if (*size_of_list < PLAYERS_LIMIT) {
+		
+		sort_players(list_of_players, *size_of_list);
 
-        list_of_players[*size_of_list] = player;
         *size_of_list += 1;
+		list_of_players[*size_of_list - 1].score = 0;
         
 		int i = 0;
         while(i < *size_of_list && player.score < list_of_players[i].score) {
@@ -101,10 +100,7 @@ bool add_player_to_list(Player list_of_players[], int *size_of_list, const Playe
             }
         }
 		list_of_players[k + 1] = player;
-    } else {
-        return false;
     }
-
-    return true;
+    return false;
 }
 
