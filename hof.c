@@ -85,9 +85,9 @@ bool add_player_to_list(Player list_of_players[], int *size_of_list, const Playe
 		
 		sort_players(list_of_players, *size_of_list);
 
+		list_of_players[*size_of_list] = player;
         *size_of_list += 1;
-		list_of_players[*size_of_list - 1].score = 0;
-        
+
 		int i = 0;
         while(i < *size_of_list && player.score < list_of_players[i].score) {
             i++;
@@ -100,6 +100,8 @@ bool add_player_to_list(Player list_of_players[], int *size_of_list, const Playe
             }
         }
 		list_of_players[k + 1] = player;
+		
+		return true;
     }
     return false;
 }
