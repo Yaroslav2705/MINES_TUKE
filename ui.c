@@ -107,6 +107,6 @@ void print_play_field(Game *game, int input_row, int input_column) {
 
 
 void print_input_rules() {
-    printf("Zadajte číslo riadka, medzeru a číslo stĺpca. Napr. 2 3, 5 9\n");
+    printf("Zadajte akciu( 'm' - označit' mínu, 'o' - otvorit' dlaždicu0,  číslo riadka a číslo stĺpca. Napr. o 2 3, m 5 9\n");
 }
 
