@@ -46,7 +46,6 @@ TEST count_score_after_move() {
         if (!game->board->tiles[row][column]->is_mine) {
             open_tile(game, row, column);
             score += game->board->tiles[row][column]->value;
-	    printf("%d %d\n", score, game->player->score);
             ASSERT_EQ(score, game->player->score);
             is_closed_tile_open = true;
         }
