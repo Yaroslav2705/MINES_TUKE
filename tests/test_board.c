@@ -106,6 +106,35 @@ TEST count_marked_mine_with_am_empty_field(){
         PASS();
 }
 
+TEST count_marked_mine_after_command_mark_unmark_mine(){
+    Game *game = create_game();
+    Board *board = create_board(10, 10, 10);
+    game->board = board;
+
+	int count = count_marked_mines(game->board);
+	ASSERT_EQ(0, count);
+	 
+    board->tiles[2][2]->tile_state = MARKED; 
+	int count2 = count_marked_mines(game->board);
+	ASSERT_EQ(1, count2);
+
+    board->tiles[3][3]->tile_state = MARKED; 
+	int count3 = count_marked_mines(game->board);
+	ASSERT_EQ(2, count3);
+
+    board->tiles[3][3]->tile_state = CLOSED; 
+	int count4 = count_marked_mines(game->board);
+	ASSERT_EQ(1, count4);
+
+    board->tiles[2][2]->tile_state = CLOSED; 
+	int count5 = count_marked_mines(game->board);
+	ASSERT_EQ(0, count5);
+
+
+	destroy_game(game);
+	PASS();
+}
+
 SUITE (test_board) {
     RUN_TEST(verify_with_high_coordinates);
     RUN_TEST(verify_with_low_coordinates);
@@ -115,4 +144,5 @@ SUITE (test_board) {
     RUN_TEST(open_mines_after_win);
 	RUN_TEST(count_marked_mine);
     RUN_TEST(count_marked_mine_with_am_empty_field);
+    RUN_TEST(count_marked_mine_after_command_mark_unmark_mine);
 }
