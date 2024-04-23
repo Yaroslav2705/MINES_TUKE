@@ -78,7 +78,7 @@ void game_loop(Game *game) {
              
         if (action == 'm') {
 		    if ( input_row >= 1 && input_row <= game->board->row_count && input_column >= 1 && input_column <= game->board->column_count){
-			       mark_unmark_mine(game, input_row - 1, input_column - 1);
+			       mark_or_unmark_mine(game, input_row - 1, input_column - 1);
 			}
         }
 		else if ( action == 'o' ){
@@ -107,6 +107,6 @@ void print_play_field(Game *game, int input_row, int input_column) {
 
 
 void print_input_rules() {
-    printf("Zadajte akciu( 'm' - označit' mínu, 'o' - otvorit' dlaždicu0,  číslo riadka a číslo stĺpca. Napr. o 2 3, m 5 9\n");
+    printf("Zadajte akciu('m' - označit' mínu, 'o' - otvorit' dlaždicu),  číslo riadka a číslo stĺpca. Napr. o 2 3, m 5 9\n");
 }
 
