@@ -64,22 +64,25 @@ void play_game(Game *game){
  * Comminicate with user about new game or exit
  */
 char* dialog_with_player_in_the_end(){
+	getchar();
 	printf("Chcete este raz zahrat v tuto peknu hru?\nAk chcete zahrat, tak napiste yes(/y/ye/yes), ak nie, tak napiste no(n/no): ");
-        char* vstup_od_hraca = calloc(1, sizeof(char) * 10);
+        char* vstup_od_hraca = calloc(10, sizeof(char));
 	int iteration_count = 0;
 	do{
 	    if(iteration_count > 0){
 		    printf("Nie vhodny vstup.Ak chcete zahrat, tak napiste yes(/y/ye/yes), ak nie, tak napiste no(n/no): ");
 	    }
-	    scanf("%s", vstup_od_hraca);
+	    fgets(vstup_od_hraca, 10, stdin);
+	    //remove enter
+	    int len_vstupu = strlen(vstup_od_hraca);
+	    vstup_od_hraca[len_vstupu - 1] = '\0';
 	    for(int i = 0; i < strlen(vstup_od_hraca); i++){
                 if(isupper(vstup_od_hraca[i])){
                     vstup_od_hraca[i] = tolower(vstup_od_hraca[i]);
                 }
             } 
 	  iteration_count++;  
-	}while(strcmp(vstup_od_hraca, "n") != 0 && strcmp(vstup_od_hraca, "no") != 0 && strcmp(vstup_od_hraca, "yes") != 0 && strcmp(vstup_od_hraca, "ye") != 0 && strcmp(vstup_od_hraca, "y") != 0);
-        getchar();
+	}while(vstup_od_hraca[0] != 'n' && strcmp(vstup_od_hraca, "yes") != 0 && strcmp(vstup_od_hraca, "ye") != 0 && strcmp(vstup_od_hraca, "y") != 0);
 	return vstup_od_hraca;
 }
 

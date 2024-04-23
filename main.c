@@ -8,9 +8,9 @@ int main() {
     char* odpoved;
     int iteration_count = 0;
     do{
-        if(iteration_count > 0){
-                free(odpoved);
-        }
+	if(iteration_count > 0){
+		free(odpoved);
+	}
         Game *game = create_game();
         Board *board = create_board(9, 9, 9);
         game->board = board;
