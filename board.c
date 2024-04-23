@@ -187,6 +187,7 @@ void open_all_mines(Board *board) {
 }
 
 int count_marked_mines(Board *board){
+    assert(board != NULL);
     int count = 0;
 	for ( int i = 0; i < board->row_count; i++ ){
 	    for ( int j = 0; j < board->column_count; j++ ){
