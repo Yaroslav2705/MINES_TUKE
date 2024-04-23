@@ -1,4 +1,3 @@
-#include <stdlib.h>
 #include <stdio.h> 
 
 #include "game.h"
@@ -17,5 +16,5 @@ int main() {
     read_player_name(game);
     play_game(game);
     destroy_game(game);
-    exit(EXIT_SUCCESS);
+    return 0;
 }
