@@ -41,9 +41,9 @@ int read_scores(char *filename, Player *list_of_players) {
     }
 
     fclose(file);
-
-	sort_players(list_of_players, index_of_player); // sorting the list after reading
-
+	if(index_of_player > 0){
+		sort_players(list_of_players, index_of_player); // sorting the list after reading
+	}
     return index_of_player;
 }
 
@@ -57,8 +57,9 @@ void save_scores(char *filename, Player *list_of_players, const int size) {
     FILE *file = fopen(filename, "w");
 
     if (file == NULL) { return; }
-	
-	sort_players(list_of_players, size); // sorting the list before saving the list
+	if(&size > 0){
+		sort_players(list_of_players, size); // sorting the list before saving the list
+	}
 	for (int i = 0; i < size; i++) {
         if (i < PLAYERS_LIMIT) {
             fprintf(file, "%s %d\n", list_of_players[i].name, list_of_players[i].score);
@@ -80,9 +81,9 @@ bool add_player_to_list(Player list_of_players[], int *size_of_list, const Playe
         *size_of_list += 1;
         return true;
     }
-
-    sort_players(list_of_players, *size_of_list);
-
+	if(*size_of_list > 0){
+		sort_players(list_of_players, *size_of_list);
+	}
     if (*size_of_list < PLAYERS_LIMIT) {
 
         list_of_players[*size_of_list] = player;
