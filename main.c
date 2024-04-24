@@ -19,7 +19,7 @@ int main() {
         destroy_game(game);
         odpoved = dialog_with_player_in_the_end();
         iteration_count++;
-    }while(play_game_again(odpoved));
+    }while(play_game_again(odpoved) == true);
     free(odpoved);
     printf("Dakujem za tvoj zaujem o hre\n");
     return 0;

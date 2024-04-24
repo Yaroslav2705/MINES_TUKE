@@ -76,28 +76,16 @@ char* dialog_with_player_in_the_end(){
 	    //remove enter
 	    int len_vstupu = strlen(vstup_od_hraca);
 	    vstup_od_hraca[len_vstupu - 1] = '\0';
+	    
 	    for(int i = 0; i < strlen(vstup_od_hraca); i++){
                 if(isupper(vstup_od_hraca[i])){
                     vstup_od_hraca[i] = tolower(vstup_od_hraca[i]);
                 }
             } 
 	  iteration_count++;  
-	}while(vstup_od_hraca[0] != 'n' && strcmp(vstup_od_hraca, "yes") != 0 && strcmp(vstup_od_hraca, "ye") != 0 && strcmp(vstup_od_hraca, "y") != 0);
+	}while(strcmp(vstup_od_hraca, "n") != 0 && strcmp(vstup_od_hraca, "no") != 0 && strcmp(vstup_od_hraca, "yes") != 0 && strcmp(vstup_od_hraca, "ye") != 0 && strcmp(vstup_od_hraca, "y") != 0);
 	return vstup_od_hraca;
 }
-
-/*
- * Check player answer
- */
-/*bool play_game_again(char* vstup_od_hraca){
-	//printf("%s\n", vstup_od_hraca);
-	if(strcmp(vstup_od_hraca, "n") == 0 || strcmp(vstup_od_hraca, "no") == 0){
-		free(vstup_od_hraca);
-		return false;
-	} 
-	free(vstup_od_hraca);
-	return true;
-}*/
 
 
 
