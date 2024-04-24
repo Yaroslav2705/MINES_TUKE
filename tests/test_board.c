@@ -72,7 +72,8 @@ TEST open_mines_after_win() {
     PASS();
 }
 
-SUITE (test_board) {
+
+SUITE(test_board) {
     RUN_TEST(verify_with_high_coordinates);
     RUN_TEST(verify_with_low_coordinates);
     RUN_TEST(verify_with_correct_coordinates);
