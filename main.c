@@ -8,7 +8,18 @@ int main() {
     int riadky, stlpce, miny;
 
     printf("Zadajte pocet riadkov, stlpcov a min na hracej ploche (oddelenych medzerami): ");
-    scanf("%d %d %d", &riadky, &stlpce, &miny);
+    char buffer[1024];
+    for(;;){
+        if(fgets(buffer,1024,stdin)==NULL){
+           printf("Dostali ste signál o ukončení toku. Hra skončila.\n");
+           return 1;
+        }
+        int n=sscanf(buffer, "%d %d %d",&riadky,&stlpce,&miny);
+        if(n!=3)
+           printf("skuste znovu: ");
+        else break;
+    }
+
 
     Game *game = create_game();
     Board *board = create_board(9, 9, 9);
