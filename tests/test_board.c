@@ -2,7 +2,6 @@
 #include "../board.h"
 #include "../game.h"
 
-
 TEST verify_with_high_coordinates() {
     Board *board = create_board(10, 10, 5);
     ASSERT_FALSE(is_input_data_correct(board, 6, 11));
