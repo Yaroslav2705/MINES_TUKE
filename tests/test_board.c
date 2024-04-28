@@ -100,19 +100,19 @@ TEST game_state_check() {
 }
 
 TEST game_auto_solve_check() {
-    // Создаем игру
+    // Create a game
     Game *game = create_game();
-    // Создаем доску для игры с известными позициями мин и без мин
+    // Create a board for the game with known mine and non-mine positions
     Board *board = create_board(3, 3, 3);
-    // Устанавливаем известные позиции мин
-    board->tiles[0][0].is_mine = true;  // Верхний левый угол
-    board->tiles[1][1].is_mine = true;  // Центр
-    board->tiles[2][2].is_mine = true;  // Нижний правый угол
+    // Set known mine positions
+    board->tiles[0][0].is_mine = true;  // Top left corner
+    board->tiles[1][1].is_mine = true;  // Center
+    board->tiles[2][2].is_mine = true;  // Bottom right corner
 
-    // Устанавливаем созданную доску для игры
+    // Set the created board for the game
     game->board = board;
 
-    // Открываем все плитки, кроме плиток с минами
+    // Open all tiles except those with mines
     for (int row = 0; row < game->board->row_count; row++) {
         for (int column = 0; column < game->board->column_count; column++) {
             if (!game->board->tiles[row][column].is_mine) {
@@ -121,10 +121,10 @@ TEST game_auto_solve_check() {
         }
     }
 
-    // Проверяем, что игра автоматически решается
+    // Check if the game is automatically solved
     ASSERT(is_game_solved(game->board));
 
-    // Освобождаем память
+    // Free memory
     destroy_game(game);
     PASS();
 }
@@ -137,8 +137,8 @@ SUITE(test_board) {
     RUN_TEST(is_game_solved_at_the_start);
     RUN_TEST(is_game_solved_if_solved);
     RUN_TEST(open_mines_after_win);
-RUN_TEST(game_state_check);
-RUN_TEST(game_auto_solve_check);
+    RUN_TEST(game_state_check);
+    RUN_TEST(game_auto_solve_check);
 }
 
 
