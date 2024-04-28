@@ -130,6 +130,7 @@ TEST game_auto_solve_check() {
 }
 
 
+
 SUITE(test_board) {
     RUN_TEST(verify_with_high_coordinates);
     RUN_TEST(verify_with_low_coordinates);
