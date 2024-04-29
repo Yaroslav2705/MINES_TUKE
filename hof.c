@@ -4,6 +4,21 @@
 #include <string.h>
 #include <assert.h>
 
+/**
+ * Sort the list of players by points
+ */
+void sort_players(Player* list_of_players, const int size){
+    Player bubble;
+    for (int i = 0; i < size - 1; i++) {
+        for (int j = 0; j < size - i - 1; j++) {
+            if (list_of_players[j].score < list_of_players[j + 1].score) {
+                bubble = list_of_players[j];
+                list_of_players[j] = list_of_players[j + 1];
+                list_of_players[j + 1] = bubble;
+            }
+        }
+    }
+}
 
 /**
  * Load hall of fame from the file
@@ -26,6 +41,9 @@ int read_scores(char *filename, Player *list_of_players) {
     }
 
     fclose(file);
+	if(index_of_player > 0){
+		sort_players(list_of_players, index_of_player); // sorting the list after reading
+	}
     return index_of_player;
 }
 
@@ -39,7 +57,10 @@ void save_scores(char *filename, Player *list_of_players, const int size) {
     FILE *file = fopen(filename, "w");
 
     if (file == NULL) { return; }
-    for (int i = 0; i < size; i++) {
+	if(&size > 0){
+		sort_players(list_of_players, size); // sorting the list before saving the list
+	}
+	for (int i = 0; i < size; i++) {
         if (i < PLAYERS_LIMIT) {
             fprintf(file, "%s %d\n", list_of_players[i].name, list_of_players[i].score);
         }
@@ -55,13 +76,33 @@ void save_scores(char *filename, Player *list_of_players, const int size) {
 bool add_player_to_list(Player list_of_players[], int *size_of_list, const Player player) {
     assert(list_of_players != NULL && size_of_list != NULL);
 
-    if (*size_of_list < PLAYERS_LIMIT) {
-        // adds player on the end of the list
-        list_of_players[*size_of_list] = player;
-        *size_of_list = *size_of_list + 1;
-    } else {
-        return false;
+    if(*size_of_list == 0) {
+        list_of_players[0] = player;
+        *size_of_list += 1;
+        return true;
     }
+    if (*size_of_list < PLAYERS_LIMIT) {
+		
+		sort_players(list_of_players, *size_of_list);
 
-    return true;
+		list_of_players[*size_of_list] = player;
+        *size_of_list += 1;
+
+		int i = 0;
+        while(i < *size_of_list && player.score < list_of_players[i].score) {
+            i++;
+        }
+
+        int k = *size_of_list - 1;
+        for(; k >= i && k >= 0; k--) {
+            if(k != *size_of_list - 1) {
+                list_of_players[k + 1] = list_of_players[k];
+            }
+        }
+		list_of_players[k + 1] = player;
+		
+		return true;
+    }
+    return false;
 }
+
