@@ -20,7 +20,7 @@ int read_scores(char *filename, Player *list_of_players) {
     int index_of_player = 0;
     while (fscanf(file, "%s %d", list_of_players[index_of_player].name,
                   &list_of_players[index_of_player].score) != EOF
-           && index_of_player < PLAYERS_LIMIT) {
+           && index_of_player < PLAYERS_LIMIT){
 
         index_of_player++;
     }

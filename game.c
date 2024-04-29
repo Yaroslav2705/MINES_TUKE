@@ -1,5 +1,7 @@
 #include <stdlib.h>
 #include <assert.h>
+#include <string.h>
+
 #include "game.h"
 #include "board.h"
 
@@ -57,6 +59,17 @@ Game *create_game() {
     return game;
 }
 
+/**
+ * Check the player's answer 
+ * Continue or stopped the whole game
+ */
+bool play_game_again(char* vstup_od_hraca){
+        if(strcmp(vstup_od_hraca, "n") == 0 || strcmp(vstup_od_hraca, "no") == 0){
+                return false;
+        }
+        return true;
+}
+
 
 /**
  * Open selected Tile(s) according to input coordinates.
@@ -100,10 +113,10 @@ void open_tile(Game *game, int input_row, int input_column) {
         }
 
         if (!game->board->tiles[input_row][input_column]->is_mine
-            && game->board->tiles[input_row][input_column]->value == 0) {
+            && game->board->tiles[input_row][input_column]->value == 0){
             open_neighbour_tiles(game, input_row, input_column);
         }
-        if (is_game_solved(game->board)) {
+        if (is_game_solved(game->board)){
             game->game_state = SOLVED;
         }
         update_player_score(game, input_row, input_column);

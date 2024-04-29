@@ -91,6 +91,64 @@ TEST count_score_when_game_failed() {
     PASS();
 }
 
+TEST continue_the_game_if_the_answer_is_y(){
+    char* answer = calloc(1, sizeof(char) * 10);	
+    bool expected = true;
+    sprintf(answer, "%s", "y");
+
+    ASSERT_EQ(expected, play_game_again(answer));
+
+    free(answer);
+    PASS();
+}
+
+
+TEST continue_the_game_if_the_answer_is_ye(){
+    char* answer = calloc(1, sizeof(char) * 10);
+    bool expected = true;
+    sprintf(answer, "%s", "ye");
+
+    ASSERT_EQ(expected, play_game_again(answer));
+
+    free(answer);
+    PASS();
+}
+
+TEST continue_the_game_if_the_answer_is_yes(){
+    char* answer = calloc(1, sizeof(char) * 10);
+    bool expected = true;
+    sprintf(answer, "%s", "yes");
+
+    ASSERT_EQ(expected, play_game_again(answer));
+
+    free(answer);
+    PASS();
+}
+
+TEST stop_the_game_if_the_answer_is_n(){
+    char* answer = calloc(1, sizeof(char) * 10);
+    bool expected = false;
+    sprintf(answer, "%s", "n");
+
+    ASSERT_EQ(expected, play_game_again(answer));
+    
+    free(answer);
+    PASS();
+}
+
+TEST stop_the_game_if_the_answer_is_no(){
+    char* answer = calloc(1, sizeof(char) * 10);
+    bool expected = false;
+    sprintf(answer, "%s", "no");
+
+    ASSERT_EQ(expected, play_game_again(answer));
+
+    free(answer);
+    PASS();
+}
+
+
+
 TEST mark_unmark_mine_place(){
     Game *game = create_game();
     Board *board = create_board(10, 10, 5);
@@ -113,6 +171,11 @@ SUITE (test_game) {
     RUN_TEST(open_tile_with_bad_coordinates);
     RUN_TEST(count_score_after_move);
     RUN_TEST(count_score_when_game_failed);
-    /*sukhikh test*/
+    RUN_TEST(continue_the_game_if_the_answer_is_y);
+    RUN_TEST(continue_the_game_if_the_answer_is_ye);
+    RUN_TEST(continue_the_game_if_the_answer_is_yes);
+    RUN_TEST(stop_the_game_if_the_answer_is_n);
+    RUN_TEST(stop_the_game_if_the_answer_is_no);
+    RUN_TEST(mark_unmark_mine_place);
     RUN_TEST(open_first_bomb);
 }

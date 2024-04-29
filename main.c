@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <stdio.h> 
 
@@ -6,18 +7,25 @@
 #include "board.h"
 
 int main() {
+    char* odpoved;
+    int iteration_count = 0;
     int riadky, stlpce, miny;
-
-    printf("Zadajte pocet riadkov, stlpcov a min na hracej ploche (oddelenych medzerami): ");
+    do{
+	if(iteration_count > 0){
+		free(odpoved);
+	}
+        printf("Zadajte pocet riadkov, stlpcov a min na hracej ploche (oddelenych medzerami): ");
     scanf("%d %d %d", &riadky, &stlpce, &miny);
-
-    Game *hra = create_game();
-    Board *hracia_plocha = create_board(riadky, stlpce, miny);
-    hra->board = hracia_plocha;
-
-    read_player_name(hra);
-    play_game(hra);
-
-    destroy_game(hra);
-    exit(EXIT_SUCCESS);
+        Game *game = create_game();
+        Board *board = create_board(9, 9, 9);
+        game->board = board;
+        read_player_name(game);
+        play_game(game);
+        destroy_game(game);
+        odpoved = dialog_with_player_in_the_end();
+        iteration_count++;
+    }while(play_game_again(odpoved) == true);
+    free(odpoved);
+    printf("Dakujem za tvoj zaujem o hre\n");
+    return 0;
 }
