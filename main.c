@@ -22,7 +22,7 @@ int main() {
 
 
     Game *game = create_game();
-    Board *board = create_board(9, 9, 9);
+    Board *board = create_board(riadky, stlpce, miny);
     game->board = board;
     read_player_name(game);
     play_game(game);
