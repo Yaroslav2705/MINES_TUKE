@@ -5,6 +5,7 @@
 #include "ui.h"
 #include "board.h"
 
+
 int main() {
     char* odpoved;
     int iteration_count = 0;
