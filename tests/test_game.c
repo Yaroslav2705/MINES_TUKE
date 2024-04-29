@@ -74,9 +74,27 @@ TEST count_score_when_game_failed() {
     PASS();
 }
 
+TEST mark_unmark_mine_place(){
+    Game *game = create_game();
+    Board *board = create_board(10, 10, 5);
+    game->board = board;
+    
+    board->tiles[0][1]->tile_state = CLOSED;
+	mark_or_unmark_mine(game, 0, 1);
+    ASSERT_EQ(MARKED, board->tiles[0][1]->tile_state);
+
+    board->tiles[0][2]->tile_state = MARKED;
+	mark_or_unmark_mine(game, 0, 2);
+    ASSERT_EQ(CLOSED, board->tiles[0][2]->tile_state);
+
+    destroy_game(game);
+    PASS();
+}
+
 SUITE (test_game) {
     RUN_TEST(open_mine);
     RUN_TEST(open_tile_with_bad_coordinates);
     RUN_TEST(count_score_after_move);
     RUN_TEST(count_score_when_game_failed);
+	RUN_TEST(mark_unmark_mine_place);
 }
