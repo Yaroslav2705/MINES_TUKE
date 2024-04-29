@@ -101,6 +101,37 @@ void open_tile(Game *game, int input_row, int input_column) {
     }
 }
 
+void mark_mine(Tile *tile, int mine_count, int mark_mines_count){
+    if (tile->tile_state == CLOSED){
+    	if ( tile->is_mine || mark_mines_count < mine_count){
+			 tile->tile_state = MARKED;
+		}
+	}
+}
+
+void unmark_mine(Tile *tile){
+	tile->tile_state = CLOSED;
+}
+
+void mark_or_unmark_mine(Game *game, int input_row, int input_column){
+    
+    if (game->game_state != PLAYING || !is_input_data_correct(game->board, input_row, input_column)) {
+		return;
+    }
+    
+	Tile *tile = game->board->tiles[input_row][input_column];
+    int marked_mines_count = count_marked_mines(game->board);
+
+	if ( tile->tile_state != OPEN ){
+         if ( tile->tile_state == MARKED){
+              unmark_mine(tile);
+	     }
+		 else{
+              mark_mine(tile, game->board->mine_count, marked_mines_count);
+		 }
+	}
+}
+
 
 /**
  * Free pointers of the Player and Game.
@@ -111,3 +142,4 @@ void destroy_game(Game *game) {
     free(game->player);
     free(game);
 }
+

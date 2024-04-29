@@ -96,18 +96,27 @@ char* dialog_with_player_in_the_end(){
 void game_loop(Game *game) {
     assert(game != NULL);
     int input, input_row = -1, input_column = -1;
+	char action;
+
     do {
         print_play_field(game, input_row, input_column);
         print_input_rules();
 
-        while ((input = scanf("%d %d", &input_row, &input_column)) == 0) {
-            scanf("%*[^\n] %*[^\n]");
+        while ((input = scanf(" %c %d %d", &action, &input_row, &input_column)) != 3 || (action != 'o' && action != 'm')) {
+            scanf("%*[^\n]");
             print_input_rules();
         }
-        if (input != EOF) {
-            // if input is not empty and is correct then open the tile
-            open_tile(game, input_row - 1, input_column - 1);
+             
+        if (action == 'm') {
+		    if ( input_row >= 1 && input_row <= game->board->row_count && input_column >= 1 && input_column <= game->board->column_count){
+			       mark_or_unmark_mine(game, input_row - 1, input_column - 1);
+			}
         }
+		else if ( action == 'o' ){
+		    if ( input_row >= 1 && input_row <= game->board->row_count && input_column >= 1 && input_column <= game->board->column_count){
+		          open_tile(game, input_row - 1, input_column - 1);
+			}
+		}
 
     } while (game->game_state == PLAYING);
     print_play_field(game, input_row, input_column);
@@ -129,5 +138,6 @@ void print_play_field(Game *game, int input_row, int input_column) {
 
 
 void print_input_rules() {
-    printf("Zadajte číslo riadka, medzeru a číslo stĺpca. Napr. 2 3, 5 9\n");
+    printf("Zadajte akciu('m' - označit' mínu, 'o' - otvorit' dlaždicu),  číslo riadka a číslo stĺpca. Napr. o 2 3, m 5 9\n");
 }
+
