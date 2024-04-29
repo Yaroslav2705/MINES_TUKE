@@ -170,18 +170,15 @@ void open_all_mines(Board *board) {
 }
 
 
-int count_marked_mines(Board *board){
-    assert(board != NULL);
-    int count = 0;
-	for ( int i = 0; i < board->row_count; i++ ){
-	    for ( int j = 0; j < board->column_count; j++ ){
-		     if ( board->tiles[i][j]->tile_state == MARKED ){
-			      count++;
-			 }
-		}
-	}
-	if ( count <= board->mine_count ){
-	    return count;
-	}
-	return 0;
+int count_marked_mines(Board *board) {
+    int marked_mines_count = 0;
+    for (int i = 0; i < board->row_count; i++) {
+        for (int j = 0; j < board->column_count; j++) {
+            if (board->tiles[i][j].tile_state == MARKED) {
+                marked_mines_count++;
+            }
+        }
+    }
+    return marked_mines_count;
 }
+
