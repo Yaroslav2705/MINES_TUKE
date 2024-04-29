@@ -4,7 +4,6 @@
 #include "ui.h"
 #include "board.h"
 
-
 int main() {
     int riadky, stlpce, miny;
 
