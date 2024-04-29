@@ -31,7 +31,7 @@ void destroy_board(Board *board);
 bool is_game_solved(Board *board);
 bool is_input_data_correct(Board *board, int input_row, int input_column);
 void open_all_mines(Board *board);
-int count_marked_mines(Board *board);
+void set_tile_values(Board *board);
 
 #endif //MINES_BOARD_H
 
