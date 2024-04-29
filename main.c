@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdio.h> 
 
 #include "game.h"
 #include "ui.h"

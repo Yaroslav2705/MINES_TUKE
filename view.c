@@ -10,7 +10,7 @@ Color value_colors[] = {
 };
 
 void view_column_coordinates(StringBuilder *sb, int column_count);
-void view_tile(StringBuilder *sb, Tile *tile, bool is_mine_on_selected_tile);
+void view_tile(StringBuilder *sb, Tile tile, bool is_mine_on_selected_tile);
 void view_value(StringBuilder *sb, int value);
 
 /** Return top score from list of players.
@@ -20,7 +20,7 @@ void view_value(StringBuilder *sb, int value);
 char *view_hof(Player *players, int players_count) {
     assert(players != NULL);
     StringBuilder *sb = sb_create();
-    sb_appendf(sb, "%d hráčov, ktorí hrali túto hru.\n", players_count);
+    sb_appendf(sb, "%d hracov, ktori hrali tuto hru.\n", players_count);
     for (int index = 0; index < players_count; index++) {
         sb_appendf(sb, "%s: %d\n", players[index].name, players[index].score);
     }
@@ -71,10 +71,8 @@ void view_column_coordinates(StringBuilder *sb, int column_count) {
 /**
  * Generate one single Tile
  */
-void view_tile(StringBuilder *sb, Tile *tile, bool is_mine_on_selected_tile) {
-    assert(tile != NULL);
-
-    if (tile->tile_state == OPEN && tile->is_mine) {
+void view_tile(StringBuilder *sb, Tile tile, bool is_mine_on_selected_tile) {
+    if (tile.tile_state == OPEN && tile.is_mine) {
         if (is_mine_on_selected_tile) {
             // sets red mine just for mine on the input coordinates
             sb_append(sb, COLOR_BOLD_RED "X" COLOR_DEFAULT);
@@ -82,11 +80,11 @@ void view_tile(StringBuilder *sb, Tile *tile, bool is_mine_on_selected_tile) {
             sb_append(sb, "X");
         }
     }
-    if (tile->tile_state == CLOSED) {
+    if (tile.tile_state == CLOSED) {
         sb_append(sb, "-");
-    } else if (tile->tile_state == OPEN && !tile->is_mine) {
-        view_value(sb, tile->value);
-    } else if (tile->tile_state == MARKED) {
+    } else if (tile.tile_state == OPEN && !tile.is_mine) {
+        view_value(sb, tile.value);
+    } else if (tile.tile_state == MARKED) {
         sb_append(sb, "!");
     }
 }
