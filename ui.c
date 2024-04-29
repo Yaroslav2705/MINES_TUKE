@@ -2,10 +2,12 @@
 #include <string.h>
 #include <assert.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 #include "ui.h"
 #include "view.h"
 #include "str_utils.h"
+#include "game.h"
 
 #define HOF_FILENAME "score.txt"
 
@@ -14,12 +16,12 @@ void game_loop(Game *game);
 void print_play_field(Game *game, int input_row, int input_column);
 void print_score(Player *list_of_players, int number_of_all_players);
 void print_input_rules();
-
+bool play_game_again();
 
 /**
  * Ask a player for his name and store in the game.
  */
-void read_player_name(Game *game) {
+void read_player_name(Game *game){
     assert(game != NULL);
     printf("Zadajte vaše meno prosím: \n");
     char name_of_player[MAX_PLAYER_LENGTH];
@@ -30,9 +32,9 @@ void read_player_name(Game *game) {
 
 
 /**
- * Handle whole process of the Game
+ * Handle whole process of the 1 Game
  */
-void play_game(Game *game) {
+void play_game(Game *game){
     assert(game != NULL);
 
     Player list_of_players[PLAYERS_LIMIT];
@@ -58,6 +60,35 @@ void play_game(Game *game) {
 }
 
 
+/*
+ * Comminicate with user about new game or exit
+ */
+char* dialog_with_player_in_the_end(){
+	getchar();
+	printf("Chcete este raz zahrat v tuto peknu hru?\nAk chcete zahrat, tak napiste yes(/y/ye/yes), ak nie, tak napiste no(n/no): ");
+        char* vstup_od_hraca = calloc(10, sizeof(char));
+	int iteration_count = 0;
+	do{
+	    if(iteration_count > 0){
+		    printf("Nie vhodny vstup.Ak chcete zahrat, tak napiste yes(/y/ye/yes), ak nie, tak napiste no(n/no): ");
+	    }
+	    fgets(vstup_od_hraca, 10, stdin);
+	    //remove enter
+	    int len_vstupu = strlen(vstup_od_hraca);
+	    vstup_od_hraca[len_vstupu - 1] = '\0';
+	    
+	    for(int i = 0; i < strlen(vstup_od_hraca); i++){
+                if(isupper(vstup_od_hraca[i])){
+                    vstup_od_hraca[i] = tolower(vstup_od_hraca[i]);
+                }
+            } 
+	  iteration_count++;  
+	}while(strcmp(vstup_od_hraca, "n") != 0 && strcmp(vstup_od_hraca, "no") != 0 && strcmp(vstup_od_hraca, "yes") != 0 && strcmp(vstup_od_hraca, "ye") != 0 && strcmp(vstup_od_hraca, "y") != 0);
+	return vstup_od_hraca;
+}
+
+
+
 /**
  * Handles players input process
  * Loops until game state is playing
@@ -65,18 +96,27 @@ void play_game(Game *game) {
 void game_loop(Game *game) {
     assert(game != NULL);
     int input, input_row = -1, input_column = -1;
+	char action;
+
     do {
         print_play_field(game, input_row, input_column);
         print_input_rules();
 
-        while ((input = scanf("%d %d", &input_row, &input_column)) == 0) {
-            scanf("%*[^\n] %*[^\n]");
+        while ((input = scanf(" %c %d %d", &action, &input_row, &input_column)) != 3 || (action != 'o' && action != 'm')) {
+            scanf("%*[^\n]");
             print_input_rules();
         }
-        if (input != EOF) {
-            // if input is not empty and is correct then open the tile
-            open_tile(game, input_row - 1, input_column - 1);
+             
+        if (action == 'm') {
+		    if ( input_row >= 1 && input_row <= game->board->row_count && input_column >= 1 && input_column <= game->board->column_count){
+			       mark_or_unmark_mine(game, input_row - 1, input_column - 1);
+			}
         }
+		else if ( action == 'o' ){
+		    if ( input_row >= 1 && input_row <= game->board->row_count && input_column >= 1 && input_column <= game->board->column_count){
+		          open_tile(game, input_row - 1, input_column - 1);
+			}
+		}
 
     } while (game->game_state == PLAYING);
     print_play_field(game, input_row, input_column);
@@ -98,5 +138,6 @@ void print_play_field(Game *game, int input_row, int input_column) {
 
 
 void print_input_rules() {
-    printf("Zadajte číslo riadka, medzeru a číslo stĺpca. Napr. 2 3, 5 9\n");
+    printf("Zadajte akciu('m' - označit' mínu, 'o' - otvorit' dlaždicu),  číslo riadka a číslo stĺpca. Napr. o 2 3, m 5 9\n");
 }
+

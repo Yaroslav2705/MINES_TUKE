@@ -130,8 +130,70 @@ TEST game_auto_solve_check() {
     PASS();
 }
 
+TEST count_marked_mine(){
+    Game *game = create_game();
+    Board *board = create_board(10, 10, 10);
+    game->board = board;
+	int tmp = 0;
+	for (int i = 0; i < 10; i++) {
+	    for (int j = 0; j < 10; j++) {
+             if (i % 2 == 0 && j % 2 == 0 && tmp < 10) { 
+                 board->tiles[i][j]->tile_state = MARKED; 
+				 tmp++;
+			 }
+		}
+	}
 
-SUITE(test_board) {
+	int count = count_marked_mines(game->board);
+	ASSERT_EQ(10, count);
+
+	destroy_game(game);
+	PASS();
+
+}
+
+TEST count_marked_mine_with_am_empty_field(){
+    Game *game = create_game();
+    Board *board = create_board(0, 0, 0);
+    game->board = board;
+        
+		int count = count_marked_mines(game->board);
+        ASSERT_EQ(0, count);
+
+        destroy_game(game);
+        PASS();
+}
+
+TEST count_marked_mine_after_command_mark_unmark_mine(){
+    Game *game = create_game();
+    Board *board = create_board(10, 10, 10);
+    game->board = board;
+
+	int count = count_marked_mines(game->board);
+	ASSERT_EQ(0, count);
+	 
+    board->tiles[2][2]->tile_state = MARKED; 
+	int count2 = count_marked_mines(game->board);
+	ASSERT_EQ(1, count2);
+
+    board->tiles[3][3]->tile_state = MARKED; 
+	int count3 = count_marked_mines(game->board);
+	ASSERT_EQ(2, count3);
+
+    board->tiles[3][3]->tile_state = CLOSED; 
+	int count4 = count_marked_mines(game->board);
+	ASSERT_EQ(1, count4);
+
+    board->tiles[2][2]->tile_state = CLOSED; 
+	int count5 = count_marked_mines(game->board);
+	ASSERT_EQ(0, count5);
+
+
+	destroy_game(game);
+	PASS();
+}
+
+SUITE (test_board) {
     RUN_TEST(verify_with_high_coordinates);
     RUN_TEST(verify_with_low_coordinates);
     RUN_TEST(verify_with_correct_coordinates);
@@ -140,6 +202,8 @@ SUITE(test_board) {
     RUN_TEST(open_mines_after_win);
     RUN_TEST(game_state_check);
     RUN_TEST(game_auto_solve_check);
+	RUN_TEST(count_marked_mine);
+    RUN_TEST(count_marked_mine_with_am_empty_field);
+    RUN_TEST(count_marked_mine_after_command_mark_unmark_mine);
 }
-
 
