@@ -132,8 +132,6 @@ TEST stop_the_game_if_the_answer_is_no(){
 
 
 
-
-SUITE (test_game){
 TEST mark_unmark_mine_place(){
     Game *game = create_game();
     Board *board = create_board(10, 10, 5);
@@ -161,5 +159,5 @@ SUITE (test_game) {
     RUN_TEST(continue_the_game_if_the_answer_is_yes);
     RUN_TEST(stop_the_game_if_the_answer_is_n);
     RUN_TEST(stop_the_game_if_the_answer_is_no);
-	RUN_TEST(mark_unmark_mine_place);
+    RUN_TEST(mark_unmark_mine_place);
 }
