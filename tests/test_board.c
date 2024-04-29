@@ -138,7 +138,7 @@ TEST count_marked_mine(){
 	for (int i = 0; i < 10; i++) {
 	    for (int j = 0; j < 10; j++) {
              if (i % 2 == 0 && j % 2 == 0 && tmp < 10) { 
-                 board->tiles[i][j]->tile_state = MARKED; 
+                 board->tiles[i][j].tile_state = MARKED; 
 				 tmp++;
 			 }
 		}
@@ -172,19 +172,19 @@ TEST count_marked_mine_after_command_mark_unmark_mine(){
 	int count = count_marked_mines(game->board);
 	ASSERT_EQ(0, count);
 	 
-    board->tiles[2][2]->tile_state = MARKED; 
+    board->tiles[2][2].tile_state = MARKED; 
 	int count2 = count_marked_mines(game->board);
 	ASSERT_EQ(1, count2);
 
-    board->tiles[3][3]->tile_state = MARKED; 
+    board->tiles[3][3].tile_state = MARKED; 
 	int count3 = count_marked_mines(game->board);
 	ASSERT_EQ(2, count3);
 
-    board->tiles[3][3]->tile_state = CLOSED; 
+    board->tiles[3][3].tile_state = CLOSED; 
 	int count4 = count_marked_mines(game->board);
 	ASSERT_EQ(1, count4);
 
-    board->tiles[2][2]->tile_state = CLOSED; 
+    board->tiles[2][2].tile_state = CLOSED; 
 	int count5 = count_marked_mines(game->board);
 	ASSERT_EQ(0, count5);
 

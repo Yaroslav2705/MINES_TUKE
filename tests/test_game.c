@@ -39,7 +39,7 @@ TEST open_first_bomb() {
     game->board = board;
     for (int row = 0; row < game->board->row_count; row++) {
         for (int column = 0; column < game->board->column_count; column++) {
-           if(game->board->tiles[row][column]->is_mine){
+           if(game->board->tiles[row][column].is_mine){
                open_tile(game,row,column);
                ASSERT_NEQ(FAILED,game->game_state);
                destroy_game(game);
@@ -154,13 +154,13 @@ TEST mark_unmark_mine_place(){
     Board *board = create_board(10, 10, 5);
     game->board = board;
     
-    board->tiles[0][1]->tile_state = CLOSED;
+    board->tiles[0][1].tile_state = CLOSED;
 	mark_or_unmark_mine(game, 0, 1);
-    ASSERT_EQ(MARKED, board->tiles[0][1]->tile_state);
+    ASSERT_EQ(MARKED, board->tiles[0][1].tile_state);
 
-    board->tiles[0][2]->tile_state = MARKED;
+    board->tiles[0][2].tile_state = MARKED;
 	mark_or_unmark_mine(game, 0, 2);
-    ASSERT_EQ(CLOSED, board->tiles[0][2]->tile_state);
+    ASSERT_EQ(CLOSED, board->tiles[0][2].tile_state);
 
     destroy_game(game);
     PASS();
