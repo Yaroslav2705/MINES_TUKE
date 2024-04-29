@@ -34,3 +34,6 @@ void open_all_mines(Board *board);
 void set_tile_values(Board *board);
 
 #endif //MINES_BOARD_H
+
+
+
