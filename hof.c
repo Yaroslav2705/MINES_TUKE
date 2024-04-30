@@ -76,14 +76,14 @@ void save_scores(char *filename, Player *list_of_players, const int size) {
 bool add_player_to_list(Player list_of_players[], int *size_of_list, const Player player) {
     assert(list_of_players != NULL && size_of_list != NULL);
 
-    if(*size_of_list == 0) {
+    if(*size_of_list == 0) { // if the list is empty
         list_of_players[0] = player;
         *size_of_list += 1;
         return true;
     }
     if (*size_of_list < PLAYERS_LIMIT) {
 		
-		sort_players(list_of_players, *size_of_list);
+		sort_players(list_of_players, *size_of_list); 
 
 		list_of_players[*size_of_list] = player;
         *size_of_list += 1;
