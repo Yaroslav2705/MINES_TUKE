@@ -99,39 +99,54 @@ TEST is_sort_function_correct(){
 		{"Dania", 90},
 		{"Yaroslav", 120}
    	};
+	Player sorted_list_of_players[PLAYERS_LIMIT] = {
+		{"Yaroslav",120},
+		{"Grisha", 100},
+		{"Dania", 90},
+		{"Yarik", 80},
+		{"Dima", 70},
+		{"Nikita", 40}
+
+	};
 
 	int size_of_unsorted_list = 6;
-
-	sort_players(unsorted_list_of_players, size_of_unsorted_list);
-
-	Player sorted_list_of_players[PLAYERS_LIMIT];
-	char hof_file[] = "tests/score/test_sort_function";
+	char hof_file[] = "tests/score/for_saving";
+    save_scores(hof_file, sorted_list_of_players, size_of_unsorted_list);
 
 	int size_of_sorted_list = read_scores(hof_file, sorted_list_of_players);
 
 	ASSERT_EQ(size_of_unsorted_list, size_of_sorted_list);
 
+	sort_players(unsorted_list_of_players, size_of_unsorted_list);
 	for(int i = 0; i < size_of_sorted_list; i++){
 		ASSERT_EQ(unsorted_list_of_players[i].score, sorted_list_of_players[i].score);
 		ASSERT_STR_EQ(unsorted_list_of_players[i].name, sorted_list_of_players[i].name);
-	} 
+	}
 
+	remove(hof_file);
 	PASS();
 }
 
 TEST add_player_with_same_score(){
 	Player unsorted_list_of_players[PLAYERS_LIMIT] = {
-        	{"Grisha", 100},
-        	{"Dima", 70},
-        	{"Nikita", 40},
-        	{"Yarik", 80},
+        {"Grisha", 100},
+        {"Dima", 70},
+        {"Nikita", 40},
+    	{"Yarik", 80},
 		{"Yaroslav", 120}
-        };
+    };
+	Player sorted_list_of_players[PLAYERS_LIMIT] = {
+		{"Yaroslav", 120},
+		{"Dania", 100},
+		{"Grisha", 100},
+		{"Yarik", 80},
+		{"Dima",70},
+		{"Nikita", 40}
+	};
+	
 	int size_of_unsorted_list = 5;
-
-	Player sorted_list_of_players[PLAYERS_LIMIT];
-	char hof_file[] = "tests/score/test_add_player_with_same_score";
-
+	char hof_file[] = "tests/score/for_saving";
+    save_scores(hof_file, sorted_list_of_players, size_of_unsorted_list + 1);
 	int size_of_sorted_list = read_scores(hof_file, sorted_list_of_players); // reading the correct list of players for future comparison
 
 	Player *player = (Player *) calloc(1, sizeof(Player));
@@ -146,6 +161,7 @@ TEST add_player_with_same_score(){
 		ASSERT_STR_EQ(unsorted_list_of_players[i].name, sorted_list_of_players[i]. name);
 	}
 	free(player);
+	remove(hof_file);
 	PASS();
 }
 
@@ -157,11 +173,19 @@ TEST add_player_to_first_place(){
         {"Yarik", 80},
         {"Yaroslav", 120}
     };
+
+    Player sorted_list_of_players[PLAYERS_LIMIT] = {
+		{"Dania", 120},
+		{"Yaroslav", 120},
+		{"Grisha", 100},
+		{"Yarik", 80},
+		{"Dima", 70},
+		{"Nikita", 40},
+	};
+	
     int size_of_unsorted_list = 5;
-
-    Player sorted_list_of_players[PLAYERS_LIMIT];
-    char hof_file[] = "tests/score/test_add_player_to_first_place";
-
+	char hof_file[] = "tests/score/for_saving";
+    save_scores(hof_file, sorted_list_of_players, size_of_unsorted_list + 1);
     int size_of_sorted_list = read_scores(hof_file, sorted_list_of_players);
 
     Player *player = (Player *) calloc(1, sizeof(Player));
@@ -176,6 +200,7 @@ TEST add_player_to_first_place(){
         ASSERT_STR_EQ(unsorted_list_of_players[i].name, sorted_list_of_players[i]. name);
     }
 	free(player);
+	remove(hof_file);
     PASS();
 }
 
@@ -187,11 +212,19 @@ TEST add_player_to_last_place(){
         {"Yarik", 80},
         {"Yaroslav", 120}
     };
-    int size_of_unsorted_list = 5;
 
-    Player sorted_list_of_players[PLAYERS_LIMIT];
-    char hof_file[] = "tests/score/test_add_player_to_last_place";
+    Player sorted_list_of_players[PLAYERS_LIMIT] = {
+		{"Yaroslav", 120},
+		{"Grisha", 100},
+		{"Yarik", 80},
+		{"Dima", 70},
+		{"Nikita", 40},
+		{"Dania", 30}
+	};
 
+	int size_of_unsorted_list = 5;
+	char hof_file[] = "tests/score/for_saving";
+    save_scores(hof_file, sorted_list_of_players, size_of_unsorted_list + 1);
     int size_of_sorted_list = read_scores(hof_file, sorted_list_of_players);
 
     Player *player = (Player *) calloc(1, sizeof(Player));
@@ -206,16 +239,20 @@ TEST add_player_to_last_place(){
         ASSERT_STR_EQ(unsorted_list_of_players[i].name, sorted_list_of_players[i]. name);
     }
 	free(player);
+	remove(hof_file);
     PASS();
 }
 
 TEST add_player_to_empty_list(){
     Player empty_list_of_players[PLAYERS_LIMIT];
-    int size_of_empty_list = 0;
 
-    Player list_of_players[PLAYERS_LIMIT];
-    char hof_file[] = "tests/score/test_add_player_to_empty_list";
+    Player list_of_players[PLAYERS_LIMIT] = {
+		{"Nikita", 99999}
+	};
 
+	int size_of_empty_list = 0;
+    char hof_file[] = "tests/score/for_saving";
+    save_scores(hof_file, list_of_players, size_of_empty_list + 1);
     int size_of_list = read_scores(hof_file, list_of_players);
 
     Player *player = (Player *) calloc(1, sizeof(Player));
@@ -229,7 +266,8 @@ TEST add_player_to_empty_list(){
         ASSERT_EQ(empty_list_of_players[i].score, list_of_players[i].score);
         ASSERT_STR_EQ(empty_list_of_players[i].name, list_of_players[i]. name);
     }
-
+	free(player);
+	remove(hof_file);
     PASS();
 }
 
