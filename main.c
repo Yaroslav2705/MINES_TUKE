@@ -14,7 +14,12 @@ int main() {
 		free(odpoved);
 	}
         printf("Zadajte pocet riadkov, stlpcov a min na hracej ploche (oddelenych medzerami): ");
-    scanf("%d %d %d", &riadky, &stlpce, &miny);
+        scanf("%d %d %d", &riadky, &stlpce, &miny);
+        
+        // Clearing the input buffer, including the newline character
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+
         Game *game = create_game();
         Board *board = create_board(riadky, stlpce, miny);
         game->board = board;
